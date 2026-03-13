@@ -1,0 +1,128 @@
+[
+  {
+    "source_text": "Translation Studio: Test Document",
+    "target_text": "Studio de traduction : Document de tes",
+    "segment_id": 5,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Welcome to the Translation Studio.",
+    "target_text": "Bienvenue dans le Studio de Traduction.",
+    "segment_id": 6,
+    "match_type": "new"
+  },
+  {
+    "source_text": "1. System Features",
+    "target_text": "Systèmes de fonctionnalités",
+    "segment_id": 7,
+    "match_type": "new"
+  },
+  {
+    "source_text": "This system provides many tools for translators. It uses AI to improve the translation workflow.",
+    "target_text": "Ce système offre de nombreux outils aux traducteurs. Il utilise l'intelligence artificielle pour améliorer le flux de travail de la traduction.",
+    "segment_id": 8,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Features include:",
+    "target_text": "Caractéristiques incluent :",
+    "segment_id": 9,
+    "match_type": "new"
+  },
+  {
+    "source_text": "• Translation Memory and RAG search",
+    "target_text": "Translation Memory (TM) et recherche par analogie des phrases (RAP)",
+    "segment_id": 10,
+    "match_type": "new"
+  },
+  {
+    "source_text": "• Source quality validation",
+    "target_text": "Validation de la qualité du contenu",
+    "segment_id": 11,
+    "match_type": "new"
+  },
+  {
+    "source_text": "• Built-in terminology glossaries",
+    "target_text": "Glossaires intégrés",
+    "segment_id": 12,
+    "match_type": "new"
+  },
+  {
+    "source_text": "2. Quality Validation",
+    "target_text": "2. Validation de la qualité",
+    "segment_id": 13,
+    "match_type": "new"
+  },
+  {
+    "source_text": "The quality validation features detect formatting errors, double spaces, and missing punctuation.",
+    "target_text": "Les fonctionnalités de validité du niveau détectent les erreurs de formatage, les espaces multiples et le manque de ponctuation.",
+    "segment_id": 14,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Here is a test: this sentence has   too many spaces.",
+    "target_text": "Voici un test : cette phrase contient trop de espaces.",
+    "segment_id": 15,
+    "match_type": "new"
+  },
+  {
+    "source_text": "3. Financial Summary",
+    "target_text": "3. Sommaire financier",
+    "segment_id": 16,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Item",
+    "target_text": "L'élément",
+    "segment_id": 17,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Cost",
+    "target_text": "Coût",
+    "segment_id": 18,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Status",
+    "target_text": "État",
+    "segment_id": 19,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Software License",
+    "target_text": "Licence de logiciel",
+    "segment_id": 20,
+    "match_type": "new"
+  },
+  {
+    "source_text": "$100",
+    "target_text": "100€",
+    "segment_id": 21,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Active",
+    "target_text": "Actif",
+    "segment_id": 22,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Maintenance",
+    "target_text": "Maintenance",
+    "segment_id": 23,
+    "match_type": "new"
+  },
+  {
+    "source_text": "$50",
+    "target_text": "Cinq vingt euros.",
+    "segment_id": 24,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Pending",
+    "target_text": "Pendant",
+    "segment_id": 25,
+    "match_type": "new"
+  }
+]

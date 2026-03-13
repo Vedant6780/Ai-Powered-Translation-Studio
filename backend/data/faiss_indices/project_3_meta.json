@@ -1,0 +1,128 @@
+[
+  {
+    "source_text": "Translation Studio: Test Document",
+    "target_text": "ट्रांसलेशन स्टूडियो: परीक्षण दस्तावेज़",
+    "segment_id": 26,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Welcome to the Translation Studio.",
+    "target_text": "ट्रांसलेशन स्टूडियो में आपका स्वागत है। ",
+    "segment_id": 27,
+    "match_type": "new"
+  },
+  {
+    "source_text": "1. System Features",
+    "target_text": "1. सिस्टम की विशेषताएँ",
+    "segment_id": 28,
+    "match_type": "new"
+  },
+  {
+    "source_text": "This system provides many tools for translators. It uses AI to improve the translation workflow.",
+    "target_text": "यह सिस्टम अनुवादकों के लिए कई उपकरण प्रदान करता है। यह अनुवाद प्रक्रिया को बेहतर बनाने के लिए AI का उपयोग करता है। ",
+    "segment_id": 29,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Features include:",
+    "target_text": "विशेषताएँ शामिल हैं:",
+    "segment_id": 30,
+    "match_type": "new"
+  },
+  {
+    "source_text": "• Translation Memory and RAG search",
+    "target_text": "ट्रांसलेशन मेमोरी और RAG सर्च",
+    "segment_id": 31,
+    "match_type": "new"
+  },
+  {
+    "source_text": "• Source quality validation",
+    "target_text": "स्रोत गुणवत्ता सत्यापन",
+    "segment_id": 32,
+    "match_type": "new"
+  },
+  {
+    "source_text": "• Built-in terminology glossaries",
+    "target_text": "इन-बिल्ट शब्दावली (Terminology) ग्लॉसरी",
+    "segment_id": 33,
+    "match_type": "new"
+  },
+  {
+    "source_text": "2. Quality Validation",
+    "target_text": "2. गुणवत्ता सत्यापन",
+    "segment_id": 34,
+    "match_type": "new"
+  },
+  {
+    "source_text": "The quality validation features detect formatting errors, double spaces, and missing punctuation.",
+    "target_text": "क्वालिटी वैलिडेशन फीचर्स फॉर्मेटिंग त्रुटियों, डबल स्पेस और गायब विराम चिह्नों का पता लगाते हैं।",
+    "segment_id": 35,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Here is a test: this sentence has   too many spaces.",
+    "target_text": "यहाँ एक परीक्षण है: इस वाक्य में बहुत अधिक स्पेस हैं।",
+    "segment_id": 36,
+    "match_type": "new"
+  },
+  {
+    "source_text": "3. Financial Summary",
+    "target_text": "3. वित्तीय सारांश",
+    "segment_id": 37,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Item",
+    "target_text": "वस्तु",
+    "segment_id": 38,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Cost",
+    "target_text": "लागत",
+    "segment_id": 39,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Status",
+    "target_text": "स्थिति",
+    "segment_id": 40,
+    "match_type": "new"
+  },
+  {
+    "source_text": "$100",
+    "target_text": "$100",
+    "segment_id": 42,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Active",
+    "target_text": "सक्रिय",
+    "segment_id": 43,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Software License",
+    "target_text": "सॉफ्टवेयर लाइसेंस",
+    "segment_id": 41,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Maintenance",
+    "target_text": "मेंटेनेंस",
+    "segment_id": 44,
+    "match_type": "new"
+  },
+  {
+    "source_text": "$50",
+    "target_text": "₹50",
+    "segment_id": 45,
+    "match_type": "new"
+  },
+  {
+    "source_text": "Pending",
+    "target_text": "लंबित",
+    "segment_id": 46,
+    "match_type": "new"
+  }
+]
