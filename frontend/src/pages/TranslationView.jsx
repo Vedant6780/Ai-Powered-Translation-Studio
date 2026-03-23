@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Check, X, Edit3, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Check, X, Edit3, RotateCcw, Eye, AlertTriangle } from 'lucide-react';
 import api from '../api/client';
 
 function TranslationView() {
@@ -66,12 +66,18 @@ function TranslationView() {
                         </p>
                     </div>
                 </div>
-                <div style={{ display: 'flex', gap: '8px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     <span className="badge badge-success">
                         {segments.filter(s => s.status === 'approved').length} approved
                     </span>
                     <span className="badge badge-info">
-                        {segments.filter(s => s.status === 'translated').length} to review
+                        {segments.filter(s => s.status === 'translated').length} translated
+                    </span>
+                    <span className="badge badge-warning">
+                        {segments.filter(s => s.status === 'under_review').length} needs review
+                    </span>
+                    <span className="badge badge-error">
+                        {segments.filter(s => s.status === 'rejected').length} rejected
                     </span>
                 </div>
             </div>
@@ -87,7 +93,15 @@ function TranslationView() {
             {/* Segment Rows */}
             {segments.map((seg) => (
                 <div key={seg.id} className="segment-row" style={{
-                    background: seg.status === 'approved' ? 'rgba(52, 211, 153, 0.03)' : 'transparent',
+                    background:
+                        seg.status === 'approved' ? 'rgba(52, 211, 153, 0.03)' :
+                        seg.status === 'under_review' ? 'rgba(245, 158, 11, 0.04)' :
+                        seg.status === 'rejected' ? 'rgba(239, 68, 68, 0.04)' :
+                        'transparent',
+                    borderLeft:
+                        seg.status === 'under_review' ? '3px solid #f59e0b' :
+                        seg.status === 'rejected' ? '3px solid #ef4444' :
+                        '3px solid transparent',
                 }}>
                     {/* Index */}
                     <div className="segment-index">
@@ -150,6 +164,16 @@ function TranslationView() {
                                 )}
                                 {seg.status === 'approved' && (
                                     <span style={{ color: 'var(--success)', fontSize: '12px', fontWeight: 600 }}>✓ Approved</span>
+                                )}
+                                {seg.status === 'under_review' && (
+                                    <span style={{ color: '#f59e0b', fontSize: '11px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                        <Eye size={14} /> Human Review
+                                    </span>
+                                )}
+                                {seg.status === 'rejected' && (
+                                    <span style={{ color: 'var(--error)', fontSize: '11px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                        <AlertTriangle size={14} /> Rejected
+                                    </span>
                                 )}
                             </>
                         )}

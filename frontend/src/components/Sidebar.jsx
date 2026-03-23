@@ -7,7 +7,6 @@ function Sidebar() {
 
     const navItems = [
         { icon: <LayoutDashboard size={18} />, label: 'Dashboard', path: '/' },
-        { icon: <FolderOpen size={18} />, label: 'Projects', path: '/' },
         { icon: <BookOpen size={18} />, label: 'Glossary', path: '/glossary' },
         { icon: <Settings size={18} />, label: 'Settings', path: '/settings' },
     ];

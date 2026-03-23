@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import ProjectView from './pages/ProjectView';
 import TranslationView from './pages/TranslationView';
 import Settings from './pages/Settings';
+import Glossary from './pages/Glossary';
 
 function App() {
     const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('token'));
@@ -47,6 +48,7 @@ function App() {
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/project/:projectId" element={<ProjectView />} />
                     <Route path="/project/:projectId/translate" element={<TranslationView />} />
+                    <Route path="/glossary" element={<Glossary />} />
                     <Route path="/settings" element={<Settings user={user} />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>

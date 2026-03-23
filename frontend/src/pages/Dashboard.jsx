@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, FolderOpen, Languages, CheckCircle, Clock } from 'lucide-react';
+import { Plus, FolderOpen, Languages, CheckCircle, Clock, Trash2 } from 'lucide-react';
 import api from '../api/client';
 
 function Dashboard() {
@@ -33,6 +33,18 @@ function Dashboard() {
             loadProjects();
         } catch (err) {
             console.error('Failed to create project:', err);
+        }
+    };
+
+    const handleDelete = async (id, e) => {
+        e.stopPropagation();
+        if (window.confirm('Are you sure you want to delete this project? All associated data will be removed.')) {
+            try {
+                await api.delete(`/projects/${id}`);
+                loadProjects();
+            } catch (err) {
+                console.error('Failed to delete project:', err);
+            }
         }
     };
 
@@ -100,7 +112,17 @@ function Dashboard() {
                         >
                             <div className="card-header">
                                 <span className="card-title">{project.name}</span>
-                                <span className="badge badge-info">{project.tone_profile}</span>
+                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                    <span className="badge badge-info">{project.tone_profile}</span>
+                                    <button 
+                                        onClick={(e) => handleDelete(project.id, e)}
+                                        className="btn-icon"
+                                        style={{ color: 'var(--error)', padding: '4px' }}
+                                        title="Delete Project"
+                                    >
+                                        <Trash2 size={16} />
+                                    </button>
+                                </div>
                             </div>
                             <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
                                 <span className="badge badge-success">{project.source_lang.toUpperCase()}</span>

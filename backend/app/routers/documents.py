@@ -32,6 +32,14 @@ async def upload_document(
 
     content = await file.read()
 
+    # Save original file
+    import os
+    from app.services.document_exporter import UPLOAD_DIR
+    ext = ".docx" if filename.endswith(".docx") else ".pdf"
+    original_path = os.path.join(UPLOAD_DIR, f"project_{project_id}{ext}")
+    with open(original_path, "wb") as f:
+        f.write(content)
+
     # Import parser dynamically (Phase 2 service)
     from app.services.document_parser import parse_document
     parsed_segments = parse_document(filename, content)
@@ -68,3 +76,31 @@ def get_segments(
     if status_filter:
         query = query.filter(Segment.status == status_filter)
     return query.all()
+
+
+@router.get("/{project_id}/export")
+def export_document(
+    project_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Export the translated document."""
+    from fastapi.responses import FileResponse
+    import os
+    
+    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == user.id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    from app.services.document_exporter import export_project_document
+    try:
+        export_path = export_project_document(project_id, project.name, db)
+        return FileResponse(
+            path=export_path, 
+            filename=os.path.basename(export_path),
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        )
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))

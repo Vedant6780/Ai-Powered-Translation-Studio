@@ -6,7 +6,7 @@ import numpy as np
 import faiss
 from typing import Optional, Dict, List
 from app.config import settings
-from app.services.embedding_service import generate_embedding
+from app.services.embedding_service import generate_embedding, generate_embeddings_batch
 
 # In-memory stores (per project)
 _indices: Dict[int, faiss.IndexFlatIP] = {}
@@ -120,5 +120,36 @@ def search_tm_multiple(source_text: str, project_id: int, top_k: int = 5) -> Lis
                 "target_text": meta["target_text"],
                 "score": score,
             })
+
+    return results
+
+
+def search_tm_batch(source_texts: List[str], project_id: int, top_k: int = 1) -> List[Optional[Dict]]:
+    """Search TM for a batch of texts using optimized batch embeddings."""
+    _load_index(project_id)
+
+    if _indices[project_id].ntotal == 0:
+        return [None] * len(source_texts)
+
+    embeddings = generate_embeddings_batch(source_texts)
+    vectors = np.array(embeddings, dtype=np.float32)
+
+    k = min(top_k, _indices[project_id].ntotal)
+    scores, ids = _indices[project_id].search(vectors, k)
+
+    results = []
+    for i in range(len(source_texts)):
+        best_idx = int(ids[i][0])
+        best_score = float(scores[i][0])
+
+        if best_idx != -1 and best_idx < len(_metadata[project_id]):
+            meta = _metadata[project_id][best_idx]
+            results.append({
+                "source_text": meta["source_text"],
+                "target_text": meta["target_text"],
+                "score": best_score,
+            })
+        else:
+            results.append(None)
 
     return results
